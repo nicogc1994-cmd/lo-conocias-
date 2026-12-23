@@ -1,6 +1,8 @@
+# Generado al ejecutar - se ignora todo menos las 2 de ejemplo del README
+output/*
+!output/ranking_osorio.png
+!output/valoracion_osorio.png
+fonts/
+players/
 __pycache__/
 *.pyc
-*.png
-*.otf
-*.ttf
-output/
