@@ -4,5 +4,6 @@ output/*
 !output/valoracion_osorio.png
 fonts/
 players/
+data/
 __pycache__/
 *.pyc

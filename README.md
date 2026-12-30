@@ -12,7 +12,22 @@ una de Ranking Percentil y otra de Valoración, con datos reales de la FPL API o
 
     pip install -r requirements.txt
 
-### 2. Cambiar de jugador
+### 2. Sacar fortalezas y debilidades (opcional)
+
+Con el CSV del jugador de Sofascore guardado en `data/`:
+
+    python forta_debi.py "data/jugador_morgan_gibbs_white.csv"
+
+Imprime las fortalezas y debilidades que superan los umbrales,
+con el total y el dato por 90, ordenadas por importancia.
+Sirve de base para rellenar `FORTALEZAS` y `DEBILIDADES` en `reporte.py`.
+
+Si el CSV trae varias temporadas, usa la más reciente.
+Para elegir otra, pásala como segundo argumento:
+
+    python forta_debi.py "data/jugador_morgan_gibbs_white.csv" "Premier League 25/26"
+
+### 3. Cambiar de jugador
 
 Abre `reporte.py` y cambia **solo** el bloque `1. PLANTILLA`:
 
@@ -24,7 +39,7 @@ Abre `reporte.py` y cambia **solo** el bloque `1. PLANTILLA`:
     DEBILIDADES = [...]
     CONCLUSION = [...]
 
-### 3. Generar las imágenes
+### 4. Generar las imágenes
 
     python reporte.py
 
@@ -39,9 +54,12 @@ Saldrán en `output/`:
 - El percentil se calcula contra jugadores de la misma posición con más de 90 minutos.
 - Disciplina va al revés: menos tarjetas = mejor percentil.
 - La nota del círculo es manual, la pones tú en `NOTA`.
+- `forta_debi.py` suma las estadísticas del CSV de la temporada y aplica
+  umbrales pensados para un jugador ofensivo de Premier League.
 
 ## Notas
 
 - Si ya generaste un jugador, su configuración queda guardada en `players/<jugador>.json`.
 - Si cambias el texto de un jugador ya generado, borra su `.json` en `players/` para que coja el nuevo texto.
 - Las fuentes se descargan solas la primera vez en `fonts/`.
+- Los CSV de `data/` no se suben al repo, están en el `.gitignore`.
